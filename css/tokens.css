@@ -1,0 +1,56 @@
+:root {
+  /* Retro Cozy Arcade Pixel Palette */
+  --bg-deep: #141a29;
+  --bg-grid: #1c253b;
+  --panel-bg: #24304b;
+  --panel-light: #35476e;
+  --panel-dark: #131928;
+  --border-ink: #0c101b;
+
+  /* Jingyan Signature Colors */
+  --jy-fur: #79bceb;
+  --jy-fur-light: #b8dff9;
+  --jy-horn: #cde8fc;
+  --jy-eye: #1e75de;
+  --jy-ear: #d8c2e6;
+  --jy-wing: #ffffff;
+
+  /* UI Accents */
+  --accent-gold: #ffd447;
+  --accent-gold-dark: #c98a1c;
+  --accent-coral: #ff5d73;
+  --accent-coral-dark: #b92b43;
+  --accent-mint: #53e3a6;
+  --accent-sky: #6cc9ff;
+  --text-main: #f4f8ff;
+  --text-muted: #a6bad8;
+
+  /* Pixel Font Stack (Crisp CJK + Retro Mono) */
+  --font-pixel: "Zpix", "Fusion Pixel", "Press Start 2P", "Microsoft YaHei UI", "PingFang SC", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-deep);
+  background-image:
+    linear-gradient(var(--bg-grid) 2px, transparent 2px),
+    linear-gradient(90deg, var(--bg-grid) 2px, transparent 2px);
+  background-size: 24px 24px;
+  color: var(--text-main);
+  font-family: var(--font-pixel);
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}

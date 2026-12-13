@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>暴打晶焰 · 像素猫猫龙解压小游戏</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/pixel-ui.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div id="game-shell" class="game-shell">
+    <!-- Top Arcade HUD -->
+    <header class="hud-bar pixel-panel">
+      <div class="hud-left">
+        <div class="title-badge">
+          <span class="title-icon" aria-hidden="true">⚡</span>
+          <div>
+            <h1 class="game-title">暴打晶焰</h1>
+            <p class="game-subtitle">BEAT JINGYAN · 专扯白翅膀</p>
+          </div>
+        </div>
+        <div class="stat-group">
+          <div class="meter-block">
+            <div class="meter-label-row">
+              <span>晶焰嚣张值</span>
+              <span id="round-badge" class="pixel-tag tag-blue">嚣张 Lv.1</span>
+            </div>
+            <div class="pixel-bar bar-pride">
+              <div id="pride-fill" class="pixel-bar-fill" style="width: 100%"></div>
+              <span id="pride-text" class="bar-value">100 / 100</span>
+            </div>
+          </div>
+          <div class="meter-block">
+            <div class="meter-label-row">
+              <span>暴走狂薅槽</span>
+              <span id="fever-badge" class="pixel-tag tag-gold">蓄力中</span>
+            </div>
+            <div class="pixel-bar bar-fever">
+              <div id="fever-fill" class="pixel-bar-fill" style="width: 0%"></div>
+              <span id="fever-text" class="bar-value">0%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="score-cards">
+          <div class="score-card">
+            <span class="score-label">总得分</span>
+            <strong id="score-value" class="score-num">0</strong>
+          </div>
+          <div class="score-card">
+            <span class="score-label">已薅羽毛</span>
+            <strong id="feathers-value" class="score-num">0</strong>
+          </div>
+          <div class="score-card">
+            <span class="score-label">当前状态</span>
+            <strong id="mood-value" class="mood-pill">欠揍中</strong>
+          </div>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-achievements" class="pixel-btn btn-small" title="查看搞笑成就">
+            🏆 <span id="ach-count">0/8</span>
+          </button>
+          <button id="btn-mute" class="pixel-btn btn-small" title="开关像素音效">
+            🔊
+          </button>
+          <button id="btn-reset" class="pixel-btn btn-small btn-danger" title="重置本局">
+            ↺
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Pixel Stage -->
+    <main class="stage-wrapper">
+      <div id="stage-frame" class="stage-frame pixel-panel">
+        <!-- Pixel Speech Bubble Overlay -->
+        <div id="speech-bubble" class="speech-bubble" role="status" aria-live="polite">
+          <div class="speech-header">
+            <span class="speaker-name">晶焰</span>
+            <span id="super-taunt-badge" class="super-taunt-badge hidden">⚠ 欠打暴击时刻！快扯翅膀！</span>
+          </div>
+          <p id="speech-text" class="speech-text">哼，就凭你也敢扯本大爷高贵的龙翼？</p>
+          <div class="speech-tail"></div>
+        </div>
+
+        <!-- Combo & Banner Floating Overlays -->
+        <div id="combo-display" class="combo-display hidden">
+          <span id="combo-count" class="combo-count">0</span>
+          <span class="combo-label">COMBO!</span>
+        </div>
+
+        <div id="banner-overlay" class="banner-overlay hidden">
+          <span id="banner-text">精准反击!!</span>
+        </div>
+
+        <!-- Low-Res 16-bit Pixel Canvas (384x272) -->
+        <canvas id="game-canvas" width="384" height="272" aria-label="暴打晶焰像素游戏画布"></canvas>
+
+        <!-- Hint Pill -->
+        <div id="stage-hint" class="stage-hint">
+          提示：<strong>按住并拖拽白色鸡翅膀</strong>狂扯薅毛，或趁他放狠话时反击！
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Tool Dock -->
+    <footer class="toolbar-panel pixel-panel">
+      <div id="tool-dock" class="tool-dock" role="radiogroup" aria-label="暴打道具栏">
+        <!-- Populated cleanly by hud.js from config.js -->
+      </div>
+      <div class="quick-actions">
+        <button id="btn-provoke" class="pixel-btn btn-accent" title="让晶焰再说一句欠打的话">
+          💬 让他放狠话
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Container for Comedy Achievements -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Achievements Modal -->
+  <div id="ach-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ach-modal-title">
+    <div class="modal-card pixel-panel">
+      <div class="modal-header">
+        <h2 id="ach-modal-title">🏆 暴打晶焰 · 搞笑成就图鉴</h2>
+        <button id="btn-close-ach" class="pixel-btn btn-small">✕</button>
+      </div>
+      <div id="ach-list" class="ach-list"></div>
+      <div class="modal-footer">
+        <span id="ach-stats-summary" class="ach-summary"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular Scripts (cleanly split by responsibility, works on both file:// and http://) -->
+  <script src="js/core/namespace.js"></script>
+  <script src="js/core/config.js"></script>
+  <script src="js/core/state.js"></script>
+
+  <script src="js/content/dialogues.js"></script>
+  <script src="js/content/achievements.js"></script>
+
+  <script src="js/audio/sfx.js"></script>
+
+  <script src="js/engine/physics.js"></script>
+  <script src="js/engine/particles.js"></script>
+
+  <script src="js/render/assets.js"></script>
+  <script src="js/render/pixelPrimitives.js"></script>
+  <script src="js/render/roomRenderer.js"></script>
+  <script src="js/render/wingsRenderer.js"></script>
+  <script src="js/render/jingyanParts.js"></script>
+  <script src="js/render/propsRenderer.js"></script>
+
+  <script src="js/systems/dialogueSystem.js"></script>
+  <script src="js/systems/interaction.js"></script>
+  <script src="js/engine/input.js"></script>
+
+  <script src="js/ui/hud.js"></script>
+  <script src="js/ui/main.js"></script>
+</body>
+</html>

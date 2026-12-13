@@ -1,0 +1,205 @@
+.game-shell {
+  max-width: 980px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.hud-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+}
+
+.hud-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  flex: 1 1 460px;
+}
+
+.title-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.title-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: var(--accent-gold);
+  color: var(--border-ink);
+  border: 3px solid var(--border-ink);
+  box-shadow: inset -3px -3px 0 var(--accent-gold-dark);
+  font-size: 20px;
+}
+
+.game-title {
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: var(--accent-gold);
+  text-shadow: 2px 2px 0 var(--border-ink);
+  line-height: 1.1;
+}
+
+.game-subtitle {
+  font-size: 11px;
+  color: var(--jy-fur-light);
+  margin-top: 2px;
+  letter-spacing: 1px;
+}
+
+.stat-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex: 1 1 280px;
+}
+
+.meter-block {
+  flex: 1 1 140px;
+  min-width: 138px;
+}
+
+.meter-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  margin-bottom: 4px;
+  color: var(--text-main);
+}
+
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.score-cards {
+  display: flex;
+  gap: 8px;
+}
+
+.score-card {
+  background: var(--panel-dark);
+  border: 2px solid var(--border-ink);
+  padding: 4px 10px;
+  min-width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.score-label {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.score-num {
+  font-size: 15px;
+  color: var(--accent-gold);
+}
+
+.hud-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* Main Stage */
+.stage-wrapper {
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.stage-frame {
+  position: relative;
+  height: min(580px, calc(100vh - 205px));
+  min-height: 300px;
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 384 / 272;
+  padding: 5px;
+  background: var(--panel-dark);
+  overflow: hidden;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  touch-action: none;
+  cursor: grab;
+}
+
+#game-canvas.grabbing {
+  cursor: grabbing;
+}
+
+#game-canvas.tool-cursor {
+  cursor: crosshair;
+}
+
+/* Bottom Toolbar */
+.toolbar-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+}
+
+.tool-dock {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  flex: 1 1 640px;
+}
+
+.quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 760px) {
+  .game-shell {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .tool-dock {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hud-bar {
+    padding: 8px 10px;
+  }
+
+  .score-cards {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .score-card {
+    flex: 1;
+  }
+}
